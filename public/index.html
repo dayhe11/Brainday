@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Brainday — твой персональный ИИ-помощник">
+  <title>Brainday AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <span>Brainday</span>
+      <button class="close-sidebar" id="closeSidebar">×</button>
+    </div>
+
+    <button class="new-chat" id="newChat">
+      <span>＋</span> Новый чат
+    </button>
+
+    <nav class="navigation">
+      <button class="nav-item active" data-page="chat">
+        <span>⌂</span> Главная
+      </button>
+      <button class="nav-item" data-page="history">
+        <span>◷</span> История
+      </button>
+      <button class="nav-item" data-page="images">
+        <span>▧</span> Генерация изображений
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span>⚙</span> Настройки
+      </button>
+    </nav>
+
+    <div class="sidebar-history">
+      <div class="history-heading">Последние чаты</div>
+      <div id="chatHistory"></div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="user-avatar">B</div>
+      <div class="user-info">
+        <strong>Brainday</strong>
+        <span>AI Assistant</span>
+      </div>
+      <button id="clearHistory" title="Очистить историю">⋯</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <button id="openSidebar" class="menu-button">☰</button>
+      <div class="topbar-title">Brainday <span>AI</span></div>
+      <div class="model-badge">
+        <span class="online-dot"></span>
+        ИИ онлайн
+      </div>
+    </header>
+
+    <section class="welcome" id="welcome">
+      <div class="welcome-logo">
+        <div class="brain-glow">🧠</div>
+      </div>
+
+      <h1>Привет, я <span>Brainday</span></h1>
+      <p>Твой личный ИИ-помощник. Что будем делать сегодня?</p>
+
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="Объясни сложную тему простыми словами">
+          <span class="suggestion-icon">💡</span>
+          <strong>Объясни сложную тему</strong>
+          <small>Просто и понятно</small>
+        </button>
+
+        <button class="suggestion" data-prompt="Помоги мне написать программу">
+          <span class="suggestion-icon">⌨️</span>
+          <strong>Помоги с кодом</strong>
+          <small>Напиши или исправь код</small>
+        </button>
+
+        <button class="suggestion" data-prompt="Реши математическую задачу и объясни решение">
+          <span class="suggestion-icon">∑</span>
+          <strong>Реши задачу</strong>
+          <small>Математика и логика</small>
+        </button>
+
+        <button class="suggestion" data-prompt="Придумай интересную идею для проекта">
+          <span class="suggestion-icon">🚀</span>
+          <strong>Придумай идею</strong>
+          <small>Для проекта или бизнеса</small>
+        </button>
+
+        <button class="suggestion" data-prompt="Сгенерируй изображение красивого футуристического города ночью">
+          <span class="suggestion-icon">🎨</span>
+          <strong>Создай изображение</strong>
+          <small>Нарисуй что угодно</small>
+        </button>
+
+        <button class="suggestion" data-prompt="Расскажи интересный научный факт">
+          <span class="suggestion-icon">✨</span>
+          <strong>Удиви меня</strong>
+          <small>Интересные факты</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="chat-container" id="chatContainer">
+      <div class="messages" id="messages"></div>
+    </section>
+
+    <section class="composer">
+      <div class="composer-box">
+        <textarea
+          id="messageInput"
+          rows="1"
+          placeholder="Напиши свой вопрос Brainday..."
+        ></textarea>
+
+        <div class="composer-actions">
+          <div class="left-actions">
+            <button id="imageMode" class="tool-button">
+              🎨 <span>Создать изображение</span>
+            </button>
+          </div>
+
+          <div class="right-actions">
+            <span class="composer-hint">Brainday AI</span>
+            <button id="sendButton" class="send-button" title="Отправить">
+              ➤
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        Brainday может ошибаться. Проверяй важную информацию.
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
