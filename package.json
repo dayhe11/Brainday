@@ -1,0 +1,13 @@
+{
+  "name": "brainday-ai",
+  "version": "1.0.0",
+  "description": "Brainday AI assistant and image generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "openai": "^5.20.0"
+  }
+}
